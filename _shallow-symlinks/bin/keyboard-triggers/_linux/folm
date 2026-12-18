@@ -9,5 +9,9 @@
 #
 
 # If the app is already focused it will minimize it
-jumpapp -m "$@"
+if [[ ${1##*/} == org.telegram.desktop ]]; then
+    exec jumpapp -m -c TelegramDesktop "$@"
+else
+    exec jumpapp -m "$@"
+fi
 
