@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 
-git tag | grep $(basename $(pwd)) | sort -V | tail -1
+serviceName=$(basename "$(pwd)")
+
+git tag | grep "^${serviceName}_" | sort -V | tail -1
 
