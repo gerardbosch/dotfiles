@@ -279,12 +279,12 @@
 ;; Focus or `l`aunch apps (fol).
 
 (deflayer launcher ;; p
-  @rec _     _    _    _    _        _    _    _    _    _    _    _    _
-  _    @play _    _    _    _        _    _    _    _    _    _    _    _              _
-  _    _     @whp _    @ter @lTer    _    _    _    _    _    _    _    _              _
-  _    _     @scr _    @fil _        _    _    _    _    _    _         _              _
-  _    @sla  @tel @cod _    _        @obs _    _    _    _    _                   _    _
-  _          _    _                  _              _    _                   _    _    _
+  @rec _     _    _    _    _        _       _    _    _    _    _    _    _
+  _    @play _    _    _    _        _       _    _    _    _    _    _    _              _
+  _    _     @whp _    @ter @lTer    _       _    _    _    _    _    _    _              _
+  _    _     @scr _    @fil _        _       _    _    _    _    _         _              _
+  _    @sla  @tel @cod _    _        @not @obs    _    _    _    _                   _    _
+  _          _    _                  _                 _    _                   _    _    _
 )
 
 (defalias
@@ -293,6 +293,7 @@
   ;;   - fol: "focus or launch" (also detaches de process)
   ;;   - folm: "focus or launch (minimizing)" (also detaches de process)
   ;;
+  not  (cmd-button "folm notion")
   tel  (cmd-button "folm org.telegram.desktop") ;; from Flatpak
   rec  (cmd-button "run-detach screen-rec") ;; toggle rec
   lTer (cmd-button "run-detach kgx --working-directory ${HOME}") ;; l = launch ; Gnome terminal
