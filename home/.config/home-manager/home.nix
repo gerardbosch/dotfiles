@@ -82,6 +82,7 @@ localPackages =
     nvimpager
     pandoc
     pdftk
+    pqrs # read .parquet files: pqrs cat <file>.parquet
     pre-commit
     ranger
     rclone
@@ -153,7 +154,7 @@ localPackages =
     #scala-cli
     #pipx
     #postman
-    gemini-cli-bin
+    gemini-cli-bin # TODO Replaced by Antigravity?
     go   # required-by: hugo
     #github:ceedubs/unison-nix#packages.x86_64-linux.ucm
     vscode
@@ -206,9 +207,9 @@ in
   # Now you can use nixgl functions, for example:
   # Configure nixGL integration for OpenGL-dependent applications.
   # nixGL.packages = nixgl.packages; # using this makes a slow build of a lot of stuff :-/ use import + inherit
-  nixGL.packages = import nixgl { inherit pkgs; };
-  nixGL.defaultWrapper = "mesa";
-  nixGL.installScripts = [ "mesa" ];
+  targets.genericLinux.nixGL.packages = import nixgl { inherit pkgs; };
+  targets.genericLinux.nixGL.defaultWrapper = "mesa";
+  targets.genericLinux.nixGL.installScripts = [ "mesa" ];
 
   # ---------------
   # === Modules ===
